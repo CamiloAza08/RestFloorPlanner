@@ -1,0 +1,880 @@
+/* =========================================================
+   IMPORT FONT
+========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* =========================================================
+   VARIABLES GLOBALES
+========================================================= */
+:root{
+  --bg:#0f1117;
+  --bg2:#151922;
+
+  --primary:#7c5cff;
+  --primary-light:#9b82ff;
+
+  --success:#22c55e;
+  --danger:#ef4444;
+
+  --text:#f3f4f6;
+  --muted:#9ca3af;
+
+  --glass:rgba(255,255,255,0.05);
+  --glass-strong:rgba(255,255,255,0.08);
+
+  --border:rgba(255,255,255,0.08);
+
+  --shadow:
+  0 10px 30px rgba(0,0,0,0.35);
+
+  --shadow-hover:
+  0 15px 40px rgba(0,0,0,0.45);
+
+  --radius:18px;
+}
+
+/* =========================================================
+   RESET
+========================================================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,
+body{
+  overflow-x:hidden;
+}
+
+/* =========================================================
+   BODY
+========================================================= */
+body{
+  min-height:100vh;
+
+  background:
+  radial-gradient(circle at top left, #1d2433 0%, transparent 30%),
+  radial-gradient(circle at bottom right, #241b3d 0%, transparent 30%),
+  linear-gradient(135deg, var(--bg), var(--bg2));
+
+  font-family:'Inter', sans-serif;
+
+  color:var(--text);
+
+  padding:20px;
+}
+
+/* =========================================================
+   TITULO
+========================================================= */
+h1{
+  text-align:center;
+
+  font-size:3rem;
+  font-weight:800;
+
+  margin-bottom:30px;
+
+  letter-spacing:-2px;
+
+  background:
+  linear-gradient(
+    90deg,
+    #ffffff,
+    #b9bfff
+  );
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* =========================================================
+   BOTONES GENERALES
+========================================================= */
+button{
+  border:none;
+  outline:none;
+
+  cursor:pointer;
+
+  transition:
+  transform .2s ease,
+  background .3s ease,
+  box-shadow .3s ease,
+  border-color .3s ease;
+}
+
+button:hover{
+  transform:translateY(-2px);
+}
+
+/* =========================================================
+   BOTON EDICION
+========================================================= */
+#btn-edicion{
+  position:fixed;
+
+  top:20px;
+  right:20px;
+
+  width:52px;
+  height:52px;
+
+  border-radius:16px;
+
+  background:var(--glass);
+
+  border:1px solid var(--border);
+
+  backdrop-filter:blur(14px);
+
+  color:white;
+
+  font-size:22px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  z-index:10000;
+
+  box-shadow:var(--shadow);
+}
+
+#btn-edicion:hover{
+  background:rgba(124,92,255,.15);
+
+  border-color:rgba(124,92,255,.35);
+
+  box-shadow:
+  0 0 20px rgba(124,92,255,.35);
+}
+
+/* =========================================================
+   BOTON SIDEBAR
+========================================================= */
+.toggle-button{
+  position:fixed;
+
+  top:20px;
+  left:20px;
+
+  width:52px;
+  height:52px;
+
+  border-radius:16px;
+
+  background:var(--glass);
+
+  border:1px solid var(--border);
+
+  backdrop-filter:blur(14px);
+
+  color:white;
+
+  font-size:20px;
+
+  display:none;
+  align-items:center;
+  justify-content:center;
+
+  z-index:1100;
+
+  box-shadow:var(--shadow);
+}
+
+.toggle-button:hover{
+  background:rgba(124,92,255,.15);
+
+  border-color:rgba(124,92,255,.35);
+
+  box-shadow:
+  0 0 20px rgba(124,92,255,.35);
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+#editor-sidebar{
+  position:fixed;
+
+  top:0;
+  right:-380px;
+
+  width:360px;
+  height:100vh;
+
+  background:rgba(15,17,23,.92);
+
+  backdrop-filter:blur(20px);
+
+  border-left:1px solid var(--border);
+
+  box-shadow:var(--shadow);
+
+  transition:right .35s ease;
+
+  padding:24px;
+
+  z-index:1000;
+
+  display:flex;
+  flex-direction:column;
+
+  overflow-y:auto;
+}
+
+#editor-sidebar.visible{
+  right:0;
+}
+
+#editor-sidebar h3{
+  font-size:1.5rem;
+
+  margin-bottom:20px;
+
+  font-weight:700;
+
+  color:white;
+}
+
+/* =========================================================
+   BOTONES SIDEBAR
+========================================================= */
+#editor-sidebar button{
+  width:100%;
+
+  padding:14px;
+
+  border-radius:14px;
+
+  background:rgba(255,255,255,.04);
+
+  border:1px solid var(--border);
+
+  color:var(--text);
+
+  font-weight:600;
+
+  margin-bottom:12px;
+
+  box-shadow:none;
+}
+
+#editor-sidebar button:hover{
+  background:rgba(124,92,255,.15);
+
+  border-color:rgba(124,92,255,.35);
+
+  box-shadow:
+  0 0 20px rgba(124,92,255,.15);
+}
+
+/* =========================================================
+   BOTON SAVE
+========================================================= */
+#btnSave{
+  position:fixed;
+
+  bottom:20px;
+  right:20px;
+
+  z-index:10000;
+
+  padding:15px 28px;
+
+  border-radius:16px;
+
+  background:
+  linear-gradient(
+    135deg,
+    #7c5cff,
+    #5b3df5
+  );
+
+  color:white;
+
+  font-size:1rem;
+  font-weight:700;
+
+  box-shadow:
+  0 10px 25px rgba(124,92,255,.35);
+}
+
+#btnSave:hover{
+  transform:translateY(-3px);
+
+  box-shadow:
+  0 15px 35px rgba(124,92,255,.5);
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+.modal{
+  display:none;
+
+  position:fixed;
+
+  z-index:10001;
+
+  left:0;
+  top:0;
+
+  width:100vw;
+  height:100vh;
+
+  background:rgba(0,0,0,.65);
+
+  backdrop-filter:blur(6px);
+}
+
+.modal.show{
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+}
+
+/* =========================================================
+   MODAL CONTENT
+========================================================= */
+.modal-content{
+  width:340px;
+  max-width:90%;
+
+  padding:35px;
+
+  border-radius:24px;
+
+  background:rgba(20,24,32,.96);
+
+  border:1px solid var(--border);
+
+  backdrop-filter:blur(20px);
+
+  box-shadow:
+  0 20px 60px rgba(0,0,0,.45);
+
+  text-align:center;
+}
+
+.modal-content h2{
+  margin-bottom:25px;
+
+  font-size:2rem;
+
+  font-weight:800;
+
+  color:white;
+}
+
+/* =========================================================
+   CLOSE BUTTON
+========================================================= */
+.close{
+  position:absolute;
+
+  top:15px;
+  right:20px;
+
+  color:#999;
+
+  font-size:28px;
+
+  cursor:pointer;
+}
+
+.close:hover{
+  color:white;
+}
+
+/* =========================================================
+   INPUTS
+========================================================= */
+.modal-content input{
+  width:100%;
+
+  padding:14px;
+
+  margin-bottom:18px;
+
+  border-radius:14px;
+
+  background:rgba(255,255,255,.04);
+
+  border:1px solid rgba(255,255,255,.08);
+
+  color:white;
+
+  font-size:15px;
+
+  outline:none;
+
+  transition:
+  border-color .3s ease,
+  box-shadow .3s ease,
+  background .3s ease;
+}
+
+.modal-content input:focus{
+  border-color:var(--primary);
+
+  background:rgba(255,255,255,.06);
+
+  box-shadow:
+  0 0 0 4px rgba(124,92,255,.15);
+}
+
+/* =========================================================
+   BOTON MODAL
+========================================================= */
+.modal-content button{
+  width:100%;
+
+  padding:14px;
+
+  border-radius:14px;
+
+  background:
+  linear-gradient(
+    135deg,
+    #7c5cff,
+    #5b3df5
+  );
+
+  color:white;
+
+  font-weight:700;
+
+  font-size:1rem;
+
+  margin-top:10px;
+}
+
+.modal-content button:hover{
+  transform:translateY(-2px);
+
+  box-shadow:
+  0 10px 30px rgba(124,92,255,.35);
+}
+
+/* =========================================================
+   ERROR LOGIN
+========================================================= */
+#login-error{
+  color:#ef4444;
+
+  margin-top:10px;
+
+  font-weight:600;
+}
+
+/* =========================================================
+   WRAPPER DEL PLANO
+========================================================= */
+.plano-wrapper{
+  width:100%;
+
+  overflow:auto;
+
+  border-radius:24px;
+
+  border:1px solid var(--border);
+
+  background:rgba(255,255,255,.03);
+
+  backdrop-filter:blur(12px);
+
+  padding:20px;
+
+  box-shadow:var(--shadow);
+
+  touch-action:pan-x pan-y;
+
+  -webkit-overflow-scrolling:touch;
+}
+
+/* =========================================================
+   CONTENIDO PLANO
+========================================================= */
+.plano-content{
+  position:relative;
+
+  width:1600px;
+  min-height:1200px;
+
+  transform-origin:top left;
+}
+
+/* =========================================================
+   PLANO
+========================================================= */
+.plano{
+  position:relative;
+
+  width:1600px;
+  height:900px;
+
+  border-radius:24px;
+
+  background:
+  linear-gradient(
+    145deg,
+    rgba(255,255,255,.03),
+    rgba(255,255,255,.01)
+  );
+
+  border:1px solid rgba(255,255,255,.05);
+
+  overflow:visible;
+}
+
+/* =========================================================
+   MESAS
+========================================================= */
+.mesa{
+  position:absolute;
+
+  width:74px;
+  height:74px;
+
+  border-radius:50%;
+
+  background:
+  linear-gradient(
+    145deg,
+    #22c55e,
+    #15803d
+  );
+
+  border:
+  2px solid rgba(255,255,255,.08);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  color:white;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  user-select:none;
+
+  box-shadow:
+  0 10px 25px rgba(0,0,0,.35);
+
+  transition:
+  transform .2s ease,
+  box-shadow .3s ease,
+  background .3s ease;
+}
+
+.mesa:hover{
+  transform:scale(1.08);
+
+  box-shadow:
+  0 0 25px rgba(34,197,94,.45);
+}
+
+/* =========================================================
+   MESA OCUPADA
+========================================================= */
+.mesa.ocupada{
+  background:
+  linear-gradient(
+    145deg,
+    #ef4444,
+    #991b1b
+  ) !important;
+}
+
+/* =========================================================
+   ZONAS
+========================================================= */
+.zona{
+  position:absolute;
+
+  min-height:60px;
+
+  padding:16px;
+
+  border-radius:20px;
+
+  background:rgba(255,255,255,.05);
+
+  border:1px solid rgba(255,255,255,.08);
+
+  backdrop-filter:blur(10px);
+
+  color:white;
+
+  font-weight:700;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  text-align:center;
+
+  white-space:pre-line;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,.25);
+
+  transition:
+  transform .2s ease,
+  background .3s ease,
+  border-color .3s ease,
+  box-shadow .3s ease;
+}
+
+.zona:hover{
+  transform:translateY(-3px);
+
+  background:
+  rgba(124,92,255,.08);
+
+  border-color:
+  rgba(124,92,255,.35);
+
+  box-shadow:
+  0 15px 40px rgba(0,0,0,.35);
+}
+
+/* =========================================================
+   ROTACION
+========================================================= */
+.zona.rotado{
+  transform:rotate(90deg);
+
+  transform-origin:center center;
+}
+
+/* =========================================================
+   MODO EDICION
+========================================================= */
+.editable .zona{
+  cursor:move;
+
+  resize:both;
+
+  overflow:auto;
+}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+::-webkit-scrollbar{
+  width:10px;
+  height:10px;
+}
+
+::-webkit-scrollbar-track{
+  background:rgba(255,255,255,.04);
+}
+
+::-webkit-scrollbar-thumb{
+  background:rgba(124,92,255,.4);
+
+  border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+  background:rgba(124,92,255,.7);
+}
+
+/*==========================================================
+   PAPELERA
+=========================================================*/
+#papelera {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 70px;
+  height: 70px;
+  background: #e74c3c;
+  color: white;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  z-index: 9999;
+  transition: transform 0.2s;
+}
+
+#papelera.activa {
+  transform: scale(1.2);
+  background: #c0392b;
+}
+
+#trash{
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+
+  width: 100px;
+  height: 100px;
+
+  background: #222;
+  color: white;
+
+  border-radius: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 9999;
+}
+
+#trash.active{
+  background:red;
+  transform:scale(1.1);
+}
+
+/* =========================================================
+   LOADER
+========================================================= */
+
+#page-loader{
+  position:fixed;
+
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  background:
+  rgba(10,12,18,.88);
+
+  backdrop-filter:blur(12px);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  z-index:999999;
+
+  transition:
+  opacity .4s ease,
+  visibility .4s ease;
+}
+
+/* ocultar */
+
+#page-loader.hidden{
+  opacity:0;
+
+  visibility:hidden;
+}
+
+/* caja */
+
+.loader-box{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+}
+
+/* spinner */
+
+.spinner{
+  width:64px;
+  height:64px;
+
+  border-radius:50%;
+
+  border:
+  4px solid rgba(255,255,255,.08);
+
+  border-top:
+  4px solid #7c5cff;
+
+  animation:spin .9s linear infinite;
+
+  box-shadow:
+  0 0 25px rgba(124,92,255,.35);
+}
+
+/* texto */
+
+.loader-box p{
+  color:white;
+
+  font-size:1rem;
+
+  font-weight:600;
+
+  letter-spacing:.5px;
+
+  opacity:.9;
+}
+
+/* animacion */
+
+@keyframes spin{
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width:1024px){
+
+  h1{
+    font-size:2.2rem;
+  }
+
+  .plano-content{
+    transform:
+    scale(calc(100vw / 1700));
+
+    transform-origin:top left;
+  }
+
+  #editor-sidebar{
+    width:320px;
+  }
+}
+
+@media (max-width:768px){
+
+  body{
+    padding:12px;
+  }
+
+  h1{
+    font-size:1.8rem;
+  }
+
+  .plano-wrapper{
+    padding:10px;
+  }
+
+  .plano-content{
+    transform:
+    scale(calc(min(100vw / 1700, 100vh / 1000)));
+
+    transform-origin:top left;
+  }
+
+  #btnSave{
+    width:calc(100% - 24px);
+
+    left:12px;
+    right:12px;
+    bottom:12px;
+  }
+
+  #editor-sidebar{
+    width:100%;
+  }
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FLOOR PLANNER</title>
+  <link rel="stylesheet" href="plano.css" />
+  <link rel="icon" type="image/png" href="images/logo.png">
+</head>
+<body>
+ <div id="bannerModoEdicion" style="display:none; 
+     text-align:center; padding:10px; 
+     font-weight:bold; font-size:1.2em;">
+</div>
+
+  <h1>Distribución de Mesas</h1>
+
+  <!-- Menú lateral oculto inicialmente -->
+<button id="toggle-sidebar" class="toggle-button" style="display: none;">☰</button>
+
+<div id="editor-sidebar">
+  <h3>Opciones</h3>
+  <button id="btn-add-mesa">Agregar mesa</button>
+  <button id="btn-remove-mesa">Eliminar última mesa</button>
+  <button id="btn-add-zona">Agregar zona</button>
+  <button id="btn-remove-zona">Eliminar última zona</button>
+
+</div>
+
+
+  <!-- Botón tuerca para activar login -->
+  <button id="btn-edicion" title="Modo administrador">⚙️</button>
+
+  <button id="btnSave" style="display:none;">Save</button>
+
+
+
+  <!-- Modal Login -->
+<div id="login-modal" class="modal">
+  <div class="modal-content">
+    <span class="close" title="Cerrar">&times;</span>
+    <h2>Login</h2>
+    <input type="text" id="usuario" placeholder="Usuario" autocomplete="username" />
+    <input type="password" id="contrasena" placeholder="Contraseña" autocomplete="current-password" />
+    <button id="login-btn">Entrar</button>
+    <p id="login-error" style="color: #e74c3c; display: none; margin-top: 10px; font-weight: bold;">
+      Usuario o contraseña incorrectos
+    </p>
+  </div>
+</div>
+
+    <div class="plano-wrapper">
+        <div class="plano-content">
+            <div class="plano">
+   
+            </div>
+        </div>
+    </div>
+
+   <!-- <div id="papelera">🗑️</div>-->
+
+    <!-- LOADER -->
+
+<div id="page-loader">
+
+  <div class="loader-box">
+
+    <div class="spinner"></div>
+
+    <p>Cargando plano...</p>
+
+  </div>
+
+
+</div>
+
+<script type="module" src="plano.js"></script>
+</body>
+</html>
